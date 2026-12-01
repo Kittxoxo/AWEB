@@ -1,0 +1,140 @@
+/* Footer-only styles.
+   The panel colors come from --panel* variables defined per theme in app.css,
+   so the footer stays readable in BOTH Light Mode and Bold Mode.
+   (The fallbacks after each comma are the Light Mode look.) */
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- Panel ---------- */
+.proficiency-section {
+  padding: 40px 36px 32px;
+  border: 1px solid var(--panel-line, #ffffff26);
+  border-radius: 28px;
+  background: var(--panel, linear-gradient(150deg, #18181d, #2c2c35));
+  color: var(--panel-ink, #ffffff);
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    0 8px 0 var(--panel-edge, #000000),
+    0 40px 50px -30px #000000aa;
+}
+
+.proficiency-section .section-number {
+  color: var(--panel-muted, #ffffffb3);
+  margin-bottom: 14px;
+}
+
+/* .section-title is global (styles.css); here it only needs the panel's colors. */
+.proficiency-section .section-title {
+  color: var(--panel-ink, #ffffff);
+  font-size: clamp(30px, 5vw, 56px);
+  text-shadow: none;
+}
+
+.section-intro {
+  margin: 14px 0 26px;
+  font-size: 15px;
+  color: var(--panel-muted, #ffffffb3);
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--panel-line, #ffffff26);
+}
+
+th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--panel-muted, #ffffffb3);
+}
+
+td {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--panel-ink, #ffffff);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+tbody tr:hover {
+  background: var(--panel-card, #ffffff12);
+}
+
+/* Level pill + little progress bar */
+.level-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.level {
+  flex: 0 0 auto;
+  min-width: 104px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.level[data-level='Beginner']     { color: #ffe1ae; background: #a85f1d66; }
+.level[data-level='Intermediate'] { color: #c9f1ff; background: #176b8388; }
+.level[data-level='Advanced']     { color: #c5f6d9; background: #18734a88; }
+
+.meter {
+  flex: 1 1 90px;
+  min-width: 70px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #ffffff2e;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.fill[data-level='Beginner']     { background: #f0b45d; }
+.fill[data-level='Intermediate'] { background: #62c8e6; }
+.fill[data-level='Advanced']     { background: #65d69c; }
+
+/* ---------- Copyright (sits on the page, not on the panel) ---------- */
+.copyright {
+  margin: 40px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #ddd);
+  color: var(--muted, #6d6d75);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .proficiency-section {
+    padding: 28px 18px 22px;
+    border-radius: 20px;
+  }
+  th,
+  td { padding: 12px 6px; }
+  td { font-size: 14px; }
+  .level { min-width: 0; }
+}

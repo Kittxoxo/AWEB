@@ -1,0 +1,48 @@
+<main>
+  <!-- 1. Header: name, contact details and Personal Profile -->
+  <app-header
+    [fullName]="fullName"
+    [location]="location"
+    [email]="email"
+    [phone]="phone"
+    [profile]="profile" />
+
+  <!-- 2. Profile Card -->
+  <div class="block profile-block">
+    <app-profile-card />
+  </div>
+
+  <!-- 3. Key Skills (child -> parent event) -->
+  <div class="block" id="skills">
+    <app-skills
+      [skills]="skills"
+      (skillSelected)="onSkillSelected($event)" />
+
+    @if (selectedSkill) {
+      <div class="skill-response" role="status" aria-live="polite">
+        <span class="response-label">SKILL SELECTED</span>
+        <h3>You selected: {{ selectedSkill }}</h3>
+        <p>{{ selectedSkillDescription }}</p>
+      </div>
+    }
+  </div>
+
+  <!-- 4. Angular Interaction -->
+  <section class="interaction" id="fun">
+    <p class="section-number">03 — Let's have some fun</p>
+    <h2 class="section-title">Angular Interaction</h2>
+    <p class="interaction-message" aria-live="polite">{{ message }}</p>
+    <button type="button" class="futuristic-button" (click)="showMessage()">
+      Click Me!
+    </button>
+
+    <div class="fun-area">
+      <p class="fun-label">Random discovery</p>
+      <p class="fun-fact">{{ currentFact }}</p>
+      <button type="button" class="fun-button" (click)="surpriseMe()">Surprise me ↻</button>
+    </div>
+  </section>
+
+  <!-- 5. Footer: Technical Proficiencies table + copyright -->
+  <app-footer [fullName]="fullName" [proficiencies]="proficiencies" />
+</main>

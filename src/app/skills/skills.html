@@ -1,0 +1,15 @@
+<section class="skills-section" aria-labelledby="skills-title">
+  <p class="section-number">02 — Skills</p>
+  <h2 id="skills-title" class="section-title">Key Skills</h2>
+  <p class="skills-intro">Every skill is another ability unlocked. Click one to select it.</p>
+
+  <ul class="skills-list">
+    @for (skill of skills(); track skill) {
+      <li>
+        <button type="button" class="skill-button" (click)="selectSkill(skill)">
+          {{ skill }}
+        </button>
+      </li>
+    }
+  </ul>
+</section>

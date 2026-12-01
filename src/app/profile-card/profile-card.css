@@ -1,0 +1,100 @@
+/* Uses the page's theme variables, with light-mode fallbacks */
+:host {
+  display: block;
+  perspective: 1000px;
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  border-radius: 28px;
+  border: 1px solid var(--line, #e8e8ec);
+  background: var(--glass, linear-gradient(180deg, #ffffffee, #ffffff99));
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 var(--hi, #fff),
+    0 5px 0 var(--key-edge, #d4d4de),
+    0 34px 50px -28px #00000055;
+
+  /* tilts toward the cursor */
+  transform: rotateY(calc(var(--mx, 0) * -7deg)) rotateX(calc(var(--my, 0) * 7deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* glossy sheen */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #ffffff55 0, #ffffff00 38%);
+  pointer-events: none;
+}
+
+.profile-card:hover {
+  transform:
+    translateY(-6px)
+    rotateY(calc(var(--mx, 0) * -7deg))
+    rotateX(calc(var(--my, 0) * 7deg));
+  box-shadow:
+    inset 0 1px 0 var(--hi, #fff),
+    0 9px 0 var(--key-edge, #d4d4de),
+    0 44px 60px -28px #00000066;
+}
+
+.card-label {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted, #6d6d75);
+}
+
+h2 {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink, #111);
+  text-shadow: 1px 1px 0 var(--line, #e8e8ec), 2px 3px 6px #00000022;
+}
+
+p {
+  position: relative;
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted, #6d6d75);
+}
+
+.card-tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.card-tags span {
+  padding: 8px 14px;
+  border: 1px solid var(--line, #e8e8ec);
+  border-radius: 999px;
+  background: var(--glass, #ffffffcc);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink, #111);
+  box-shadow: inset 0 1px 0 var(--hi, #fff), 0 3px 0 var(--key-edge, #d4d4de);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s, color 0.2s;
+}
+
+.card-tags span:hover {
+  background: var(--accent, #111);
+  color: var(--on-accent, #fff);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 var(--btn-edge, #000);
+}

@@ -1,0 +1,30 @@
+<header class="intro" id="top">
+  <p class="hello">Welcome to my space</p>
+  <h1>{{ fullName() }}</h1>
+  <p class="subtitle">Student <span>·</span> Developer <span>·</span> Dreamer</p>
+  <p class="hero-description">
+    Creating ideas, exploring possibilities, and turning imagination
+    into something extraordinary.
+  </p>
+  <div class="hero-buttons">
+    <a href="#about" class="primary-button">Explore my world</a>
+    <button type="button" class="secondary-button" (click)="copyEmail()">
+      {{ copyStatus() }}
+    </button>
+  </div>
+</header>
+
+<section class="profile" id="about">
+  <p class="section-number">01 — About</p>
+  <h2 class="section-title">Personal Profile</h2>
+
+  <div class="profile-grid">
+    <p class="profile-text">{{ profile() }}</p>
+
+    <ul class="contact-info">
+      <li><span>Location</span>{{ location() }}</li>
+      <li><span>Phone</span><a [href]="'tel:' + phone()">{{ phone() }}</a></li>
+      <li><span>Email</span><a [href]="'mailto:' + email()">{{ email() }}</a></li>
+    </ul>
+  </div>
+</section>

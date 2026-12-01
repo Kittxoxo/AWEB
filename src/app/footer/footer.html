@@ -1,0 +1,35 @@
+<footer>
+  <section class="proficiency-section" aria-labelledby="proficiency-title">
+    <p class="section-number">04 — My toolkit</p>
+    <h2 id="proficiency-title" class="section-title">Technical Proficiencies</h2>
+    <p class="section-intro">The tools I use while learning, designing, and building projects.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of proficiencies(); track item.tool) {
+            <tr>
+              <td>{{ item.tool }}</td>
+              <td>
+                <div class="level-cell">
+                  <span class="level" [attr.data-level]="item.level">{{ item.level }}</span>
+                  <span class="meter" aria-hidden="true">
+                    <span class="fill" [attr.data-level]="item.level" [style.width.%]="levelPercent(item.level)"></span>
+                  </span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="copyright">&copy; {{ year }} {{ fullName() }}. Built with Angular.</p>
+</footer>

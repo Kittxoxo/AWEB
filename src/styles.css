@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Global styles: apply to every component in the application. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #252525;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #ff8f45;
+  outline-offset: 3px;
+}
+
+/* Cursor trail canvas: created by app.ts and appended to <body>, so it must be
+   styled globally. Without this it takes up space under the footer (a white band). */
+.cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Page container for the Data Binding, Directives and 404 pages. */
+.resume {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+/* ---------- Shared classes (used by Header, Skills, Interaction, Footer) ----------
+   The theme variables (--muted, --text-3d ...) are defined on .universe in
+   app.css and inherit into every child component. */
+
+/* Small numbered label above a section heading. */
+.section-number {
+  margin: 0 0 22px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted, #6d6d75);
+}
+
+/* Shared heading style, used by several components. */
+.section-title {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+  text-shadow: var(--text-3d, none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
